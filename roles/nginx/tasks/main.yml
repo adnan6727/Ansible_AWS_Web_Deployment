@@ -1,0 +1,44 @@
+---
+- name: Update apt cache
+  ansible.builtin.apt:
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Install Nginx
+  ansible.builtin.apt:
+    name: nginx
+    state: present
+
+- name: Start and enable Nginx
+  ansible.builtin.service:
+    name: nginx
+    state: started
+    enabled: true
+
+- name: Configure Nginx web server
+  ansible.builtin.template:
+    src: nginx.conf.j2
+    dest: /etc/nginx/sites-available/default
+    mode: '0644'
+  notify: Reload Nginx
+
+- name: Deploy dynamic website
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: '{{ nginx_root }}/index.html'
+    mode: '0644'
+
+- name: Apply pending handlers before health check
+  ansible.builtin.meta: flush_handlers
+
+- name: Check Nginx HTTP response
+  ansible.builtin.uri:
+    url: 'http://localhost:{{ nginx_port }}'
+    method: GET
+    status_code: 200
+    return_content: false
+  register: nginx_healthcheck
+
+- name: Display health check result
+  ansible.builtin.debug:
+    msg: 'HTTP status: {{ nginx_healthcheck.status }}'

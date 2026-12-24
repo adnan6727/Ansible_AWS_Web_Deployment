@@ -1,0 +1,5 @@
+---
+website_title: AWS Ansible Production Server
+environment: Production
+nginx_port: 80
+nginx_root: /var/www/html

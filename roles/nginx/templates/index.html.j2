@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ website_title }}</title>
+<style>
+body{font:16px system-ui;background:#101c32;color:#edf5ff;margin:0;padding:8vh 20px}main{max-width:760px;margin:auto;background:#1d2d47;padding:36px;border-radius:18px}h1{color:#72e0ca}.info{padding:16px;margin:12px 0;background:#263a58;border-radius:8px}.label{color:#a8bdd8;font-size:13px}.value{font-size:20px;margin-top:6px}
+</style>
+</head>
+<body><main>
+<p>ANSIBLE • AWS • NGINX</p><h1>{{ website_title }}</h1>
+<div class="info"><div class="label">Server</div><div class="value">{{ inventory_hostname }}</div></div>
+<div class="info"><div class="label">Environment</div><div class="value">{{ environment | default('General') }}</div></div>
+<div class="info"><div class="label">Private IP</div><div class="value">{{ ansible_facts['default_ipv4']['address'] | default('Unavailable', true) }}</div></div>
+<div class="info"><div class="label">Operating system</div><div class="value">{{ ansible_facts['distribution'] }} {{ ansible_facts['distribution_version'] }}</div></div>
+</main></body></html>

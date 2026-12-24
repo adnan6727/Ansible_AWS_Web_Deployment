@@ -1,0 +1,6 @@
+.git/
+inventory
+*.bak
+*.pem
+*.key
+*.retry

@@ -1,0 +1,6 @@
+---
+- name: Configure webservers on AWS
+  hosts: all
+  become: true
+  roles:
+    - nginx

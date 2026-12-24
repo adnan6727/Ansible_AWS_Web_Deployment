@@ -1,0 +1,4 @@
+---
+website_title: AWS Ansible Web Server
+nginx_port: 80
+nginx_root: /var/www/html
