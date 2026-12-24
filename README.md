@@ -31,5 +31,4 @@ ansible-playbook deploy.yml --limit dev
 ansible-playbook deploy.yml --limit prod
 ```
 
-## CI/CD roadmap
-GitHub Actions workflow for syntax checks and deployment is planned, not included as a working pipeline. Configure secure runner access and credentials before adding deployment automation.
+
